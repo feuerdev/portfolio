@@ -23,7 +23,7 @@ Preconditions:
   and AI agents, followed by the four contact links.
 - **Order.** Run
   `playwright-cli eval "[...document.querySelectorAll('article.project')].map(a => a.id).join(',')"`.
-  The order is keep-mcp, human-api, llm-autobattler, split-keyboards, yt-sponsor-detect,
+  The order is keep-mcp, human-api, llm-autobattler, kryptisch, split-keyboards, yt-sponsor-detect,
   heron-deterrent, agent-box, feuer-io, swift-raytracer, big-pond.
 - **Anchor.** Run `playwright-cli open http://127.0.0.1:5011/#human-api`. The human-api project is at
   the top of the viewport.

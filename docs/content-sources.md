@@ -4,7 +4,7 @@ Reviewed 6 September 2026. This records evidence for the portfolio copy and the 
 
 ## Project selection
 
-The project order is keep-mcp, human-api, llm-autobattler, split-keyboards, yt-sponsor-detect, heron-deterrent, agent-box, feuer-io, swift-raytracer and big-pond. Each entry has one short paragraph. On 6 November 2026, Jannik chose lowercase slugs for every heading: repository or component names for AI-era work and descriptive slugs for older projects. Paragraphs name Human API, Two Generals, feuer.io, Swift and Big Pond where the slug differs. Vorsorge is deferred. Wilo, Twitch Rerun Filter, the Tarkov calculator, the website itself and the tire testing contract entry were removed from the list.
+The project order is keep-mcp, human-api, llm-autobattler, kryptisch, split-keyboards, yt-sponsor-detect, heron-deterrent, agent-box, feuer-io, swift-raytracer and big-pond. Each entry has one short paragraph. On 6 November 2026, Jannik chose lowercase slugs for every heading: repository or component names for AI-era work and descriptive slugs for older projects. Paragraphs name Human API, Two Generals, feuer.io, Swift and Big Pond where the slug differs. On 2 December 2026, Jannik chose to describe Kryptisch as Minute Cryptic in German, linking Minute Cryptic. Vorsorge is deferred. Wilo, Twitch Rerun Filter, the Tarkov calculator, the website itself and the tire testing contract entry were removed from the list.
 
 The introduction combines the name, about text, AI sentence and contact links. Keep the wording concise and factual. Jannik supplied the Scylla build photos and confirmed that he assembled it and learned Colemak-DH. Do not imply that he designed the upstream hardware or firmware.
 
