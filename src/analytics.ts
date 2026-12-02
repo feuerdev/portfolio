@@ -36,11 +36,6 @@ function referringDomain(referrer: string): string {
   } catch { return ''; }
 }
 
-document.addEventListener('portfolio-mode-change', event => {
-  const fancy = (event as CustomEvent<boolean>).detail;
-  countEvent(fancy ? 'mode-fancy' : 'mode-plain', fancy ? 'Fancy mode' : 'Plain HTML mode');
-});
-
 if (trackingAllowed()) {
   window.goatcounter = { no_onload: true };
   const script = document.createElement('script');

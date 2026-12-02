@@ -16,7 +16,7 @@ function page({ url = 'https://feuer.dev/?private=secret&utm_source=secret#secre
     return link;
   });
   const document = Object.assign(new EventTarget(), {
-    title: 'Jannik Feuerhahn | Software engineer', referrer, visibilityState: visibility,
+    title: 'Jannik Feuerhahn | Senior software engineer', referrer, visibilityState: visibility,
     head: { append: script => scripts.push(script) },
     createElement: () => ({ dataset: {} }),
     querySelectorAll: () => links,
@@ -122,23 +122,13 @@ test('every project/contact activation uses its stable event and leaves navigati
   assert.equal(current.hits.length, count + 1, 'Middle-click activates a native link');
 });
 
-test('mode events keep the original page count and session deduplication', () => {
-  const current = page();
-  current.load();
-  current.document.dispatchEvent(new CustomEvent('portfolio-mode-change', { detail: true }));
-  current.document.dispatchEvent(new CustomEvent('portfolio-mode-change', { detail: false }));
-  assert.equal(current.hits.filter(hit => !hit.e).length, 1);
-  assert.deepEqual(current.hits.slice(1).map(hit => hit.p), ['mode-fancy', 'mode-plain']);
-  assert.ok(current.hits.every(hit => hit.ns === undefined));
-});
-
 test('early clicks and tracker errors never throw or queue events', () => {
   const current = page();
   assert.doesNotThrow(() => current.context.countEvent('contact-email', 'Email'));
   current.load();
   assert.equal(current.hits.length, 1, 'The early event must not be replayed');
   current.context.goatcounter.count = () => { throw new Error('blocked'); };
-  assert.doesNotThrow(() => current.context.countEvent('mode-fancy', 'Fancy mode'));
+  assert.doesNotThrow(() => current.context.countEvent('contact-email', 'Email'));
   assert.equal(current.links[0].dispatchEvent(new Event('click', { cancelable: true })), true);
 });
 
@@ -151,6 +141,5 @@ test('privacy preferences are rechecked if they change during or after loading',
   after.load();
   after.context.navigator.doNotTrack = '1';
   after.links[0].dispatchEvent(new Event('click'));
-  after.context.countEvent('mode-fancy', 'Fancy mode');
   assert.equal(after.hits.length, 1);
 });

@@ -1,7 +1,6 @@
 # feuer.dev
 
-Jannik Feuerhahn's website: a plain HTML document with an optional animated fancy mode,
-published to [feuer.dev](https://feuer.dev) with GitHub Pages.
+Jannik Feuerhahn's website: a plain HTML document, published to [feuer.dev](https://feuer.dev) with GitHub Pages.
 
 ## Run locally
 

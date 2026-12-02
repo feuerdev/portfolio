@@ -53,12 +53,11 @@ test('the homepage works as a document without JavaScript', async () => {
   }
 });
 
-test('the homepage defers third-party scripts and decorative media', async () => {
+test('the homepage loads no third-party scripts except analytics, and no media', async () => {
   const html = await readFile(new URL('index.html', publicDirectory), 'utf8');
   assert.doesNotMatch(html, /<(?:script|img|iframe)[^>]+src="https?:/i);
   assert.doesNotMatch(html, /<link[^>]+href="https?:[^>]+rel="stylesheet"|<link[^>]+rel="stylesheet"[^>]+href="https?:/i);
-  const activeHtml = html.replace(/<template>[\s\S]*?<\/template>/g, '');
-  assert.doesNotMatch(activeHtml, /<(img|video)[^>]+\ssrc=/i, 'Project artwork stays inert until opting into fancy mode');
+  assert.doesNotMatch(html, /<(?:img|video)[\s>]/i, 'The homepage loads no images or video');
 });
 
 test('homepage analytics identifies every project link and the four introduction links', async () => {
@@ -71,7 +70,7 @@ test('homepage analytics identifies every project link and the four introduction
       assert.match(anchor, /data-goatcounter-title="[^"]+"/);
     }
   }
-  const contact = html.match(/<p class="hero-links"[\s\S]*?<\/p>/)[0];
+  const contact = html.match(/<p id="contact"[\s\S]*?<\/p>/)[0];
   assert.deepEqual([...contact.matchAll(/data-goatcounter-click="([^"]+)"/g)].map(match => match[1]), [
     'contact-email', 'contact-github', 'contact-linkedin', 'contact-resume',
   ]);
