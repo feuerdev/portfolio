@@ -1,6 +1,6 @@
 # Content sources
 
-Reviewed 6 September 2026, with artwork updated 2 October 2026. This records evidence for the portfolio copy and the origins of its decorative artwork.
+Reviewed 6 September 2026. This records evidence for the portfolio copy and the origins of its linked media.
 
 ## Project selection
 
@@ -40,32 +40,14 @@ The README describes the hosting move from a VPS to Vercel and Render. This is a
 - [Raytracer](https://github.com/feuerdev/Raytracer) and [renderer code](https://github.com/feuerdev/feuerlib/tree/main/feuerlib/Raytracer): Swift pixel-buffer rendering, sphere intersections, shadows and recursive reflections, plus an iOS scene editor.
 - [Big Pond](https://github.com/feuerdev/fish): existing source and portfolio material. Its former German App Store URL returned 404 during review, so the page links to source.
 
-## Artwork
+## Media
 
-- `keep-checklist.webp` is the real Google Keep checklist capture from [keep-mcp PR #19](https://github.com/feuerdev/keep-mcp/pull/19), originally `checklist-title-before.png`. It shows the disposable fixture created by an actual MCP `create_list` call: Buy milk unchecked and Pack bag checked. The short tool-call summary below it repeats those recorded items and states, not the full JSON transcript. CSS crops the image to the open note, excluding account chrome and navigation. The original pixels and long evidence-run title are retained. Lossless WebP, 1280 by 720 pixels, 42,834 bytes, with metadata disabled. No new notes were created for this portfolio update.
-- `human-review.webp` is Jannik's screenshot of the production reviewer UI on 5 November 2026. It shows question `fd80f07a-09ea-46f5-8eae-3b0f38c240e5`, a paid Base Sepolia question sent through the agent wallet tool for this artwork ([tx 0xdbfa…422e](https://sepolia.basescan.org/tx/0xdbfa89c0ba4bb9394b06ef91c8d66cd367aecdb0a9a13555b4aeafb399c5422e)). The selected option was not yet saved. No account details are visible. Lossless WebP, 699 by 644 pixels, 16,048 bytes, with metadata disabled.
-- `llm-autobattler-battle.webp` is a battle at 18.6 seconds against the NPC army, captured on 5 November 2026 from llm-autobattler commit `7475647` running locally. The army's tactics were compiled by the configured model from "Archers keep their distance. Cavalry flanks enemy archers. Everyone else advances and attacks." The capture is cropped to the battlefield canvas with its countryside border. Lossless WebP, 966 by 805 pixels, 104,544 bytes, with metadata disabled.
+The page loads no images. These files are link targets and the link preview.
+
 - `heron-deterrent.mp4` is Jannik's cropped Reolink recording from 26 May 2026, showing a magpie at the pond and the sprinkler firing. Encoded with ffmpeg-static 5 from the 1304 by 1240 pixel original: `-an -vf scale=652:620:flags=lanczos,setsar=1 -c:v libx264 -preset veryslow -crf 30 -pix_fmt yuv420p -profile:v high -movflags +faststart -map_metadata -1 -fflags +bitexact`. 10.9 seconds, 20 fps, no audio, 764,012 bytes.
-- `heron-deterrent-poster.webp` is the frame at 5.5 seconds, with the magpie at the pond edge, scaled to 652 by 620 pixels and exported with sharp at WebP quality 70 without metadata. 127,938 bytes.
 - `agent-box-session.webp` is Jannik's Claude app screenshot from 6 November 2026, showing the agent-box device sheet with this portfolio session connected. Cropped to the sheet, excluding the status bar, the device list and the session list. Lossless WebP, 1080 by 900 pixels, 21,794 bytes, with metadata disabled.
-- `sponsor-popup.webp` shows the actual extension popup at [commit 80a6fe0](https://github.com/feuerdev/yt-sponsor-detect/tree/80a6fe03fdb579c30cef45a1966a05f88806bb40/src). Captured from the unpacked extension in an isolated Chromium profile at 520 by 310 pixels, using its default categories and thresholds. Lossless WebP, 7,026 bytes, with metadata disabled. This is the implemented settings interface, not a claim about measured classifier accuracy or completed video skipping. The former placeholder SVG diagrams were removed.
-- `scylla-built.webp` and `scylla-build.webp` are Jannik's photos of his finished Scylla and its assembly. Exported from the March 2025 originals at 904 by 1200 and 1200 by 904 pixels using cwebp quality 80 with metadata disabled. Their sizes are 50,922 and 97,738 bytes. The full-resolution JPEGs are not included. These replace the previous keymap diagram.
-- `raytracer.png` is a static frame at 3 seconds from [Jannik's raytracer demo](https://i.imgur.com/vWO23AJ.gif), linked from his repository README. The original recording is 190 by 338 pixels. It is kept static so it respects motion preferences without adding a second animation system. The source link leads to the original demos.
-- `feuer-map.webp` is the [May 2025 screenshot](https://github.com/user-attachments/assets/66ce532e-ec91-425a-bf6c-6ebaa3705e92) from the feuer.io README. It fits within the project media area without cropping.
-- `screenshots_fish.webp` is an existing portfolio asset.
-- The game and Fish images are exported from PNG at their original dimensions using cwebp quality 80 with metadata disabled. Their sizes are 20,290 and 51,560 bytes.
-
-`og-image.png` is the link-preview image named by `og:image`. The page itself never loads it. It is a 1200 by 630 pixel agent-browser capture of the local fancy hero on 5 November 2026 from commit `f4c703d`, taken after the universe formed, with the mode controls and project contents hidden. PNG, 303,714 bytes. Recapture it when the hero changes.
-
-All project images are decorative, local and loaded only in fancy mode. Plain mode provides the same project descriptions and links without fetching artwork.
-Artwork shares a bounded media area, up to 400 pixels tall on desktop and 220 pixels
-on narrow screens. Screenshots retain their aspect ratios. The small raytracer capture
-is never enlarged, and the two keyboard photos retain their overlapping composition.
-
-Fancy typography uses [IBM Plex Sans](https://github.com/IBM/plex/tree/master/packages/plex-sans),
-regular and medium Latin-1 WOFF2 subsets. The two files total 42,944 bytes and are
-served locally only when needed in fancy mode. Their SIL Open Font License is
-retained in `public/assets/fonts/LICENSE.txt`.
+- `scylla-built.webp` and `scylla-build.webp` are Jannik's photos of his finished Scylla and its assembly. Exported from the March 2025 originals at 904 by 1200 and 1200 by 904 pixels using cwebp quality 80 with metadata disabled. Their sizes are 50,922 and 97,738 bytes. The full-resolution JPEGs are not included.
+- `og-image.png` is the link-preview image named by `og:image`. It is a 1200 by 630 pixel Chromium render of the name and "Senior software engineer" in black on white, in the browser's default sans-serif. PNG, 24,753 bytes. Regenerate it when the name or title changes.
 
 ## Plain-document review
 
@@ -73,4 +55,4 @@ The September 2026 review looked at [Fabrice Bellard](https://bellard.org/), [Br
 
 Bellard's inline project links and short descriptions are the closest match. Tatham shows how native lists and direct descriptions can carry a substantial homepage. Knuth and Kernighan use horizontal rules to separate document sections. These references informed the content structure, not a copied visual theme.
 
-The homepage now starts with the name, a short bio and contact links. Each project is a visible paragraph with links in context. The expandable notes, role eyebrow, repeated technology lines, numbered labels and generic source-link labels were removed. The detailed feuer.io history above is background evidence, with only a short summary on the homepage. Fancy mode presents the same text with its existing artwork. The footer date is maintained manually.
+The homepage now starts with the name, a short bio and contact links. Each project is a visible paragraph with links in context. The expandable notes, role eyebrow, repeated technology lines, numbered labels and generic source-link labels were removed. The detailed feuer.io history above is background evidence, with only a short summary on the homepage. The footer date is maintained manually.

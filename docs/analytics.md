@@ -11,7 +11,7 @@ analytics. Do Not Track and Global Privacy Control prevent loading and counting.
 
 | Path | Meaning |
 | --- | --- |
-| `/` | Homepage visit, combined across plain and fancy mode |
+| `/` | Homepage visit |
 | `project-keep-mcp` | keep-mcp links |
 | `project-human-api` | human-api links |
 | `project-llm-autobattler` | llm-autobattler links |
@@ -26,11 +26,8 @@ analytics. Do Not Track and Global Privacy Control prevent loading and counting.
 | `contact-github` | Introduction GitHub profile link |
 | `contact-linkedin` | Introduction LinkedIn link |
 | `contact-resume` | Introduction résumé link |
-| `mode-fancy` | Completed explicit switch into fancy mode |
-| `mode-plain` | Completed explicit switch into plain mode |
 
-Project and contact events combine both presentations. Mode changes do not send
-another homepage visit. All counts retain GoatCounter's
+All counts retain GoatCounter's
 [session deduplication](https://www.goatcounter.com/help/sessions), so repeated
 activations of the same event in a session do not represent every click.
 Navigation remains native, including middle-clicks. Early clicks, disabled
@@ -83,7 +80,7 @@ tracker behind consent and align the notice before deployment.
 Run `npm run build`, `npm test` and `git diff --check`. The unit tests exercise
 loading preferences, payload sanitization, visibility, native link events,
 session flags and tracker errors. Browser verification also needs to cover the
-real hosted script, CSP, successful and failed mode switches, native navigation
+real hosted script, CSP, native navigation
 and the production-only guard. Intercept collector requests during verification
 to avoid adding artificial visits to the private dashboard. Live dashboard
 receipt requires a separate check after an authorised deployment.

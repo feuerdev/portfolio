@@ -10,7 +10,7 @@ matching feature file as the recipe.
 
 ## Driving conventions
 
-- Start every recipe from a fresh load: every load starts plain.
+- Start every recipe from a fresh load.
 - Use roles and accessible names. Project sections are `article` elements with the project slug as
   their id.
 
@@ -23,8 +23,5 @@ matching feature file as the recipe.
 
 ## Features
 
-- [Plain mode](./plain-mode.md) covers the default document, its links, the project order and the
-  legacy `mode` parameter.
-- [Fancy mode](./fancy-mode.md) covers switching through the "frontend" rift, the reveal, pausing
-  motion and switching back.
+- [Homepage](./homepage.md) covers the document, its links and the project order.
 - [Policy pages](./policy-pages.md) covers the imprint, the privacy policy and the app policy pages.
