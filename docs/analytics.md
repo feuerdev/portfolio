@@ -15,6 +15,7 @@ analytics. Do Not Track and Global Privacy Control prevent loading and counting.
 | `project-keep-mcp` | keep-mcp links |
 | `project-human-api` | human-api links |
 | `project-llm-autobattler` | llm-autobattler links |
+| `project-kryptisch` | kryptisch and Minute Cryptic links |
 | `project-split-keyboards` | split-keyboards photos, QMK and ZMK links |
 | `project-yt-sponsor-detect` | yt-sponsor-detect links |
 | `project-heron-deterrent` | heron-deterrent links |
