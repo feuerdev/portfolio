@@ -48,9 +48,9 @@ paragraph, with no expandables, technology tag lines, decorative link arrows or
 generic "Read the source" links. Native horizontal rules separate the intro,
 projects and footer.
 
-Project order is keep-mcp, human-api, llm-autobattler, split-keyboards,
-yt-sponsor-detect, heron-deterrent, agent-box, feuer-io, swift-raytracer and
-big-pond. Each project's heading, anchor and analytics event use one lowercase
+Project order is keep-mcp, human-api, llm-autobattler, kryptisch,
+split-keyboards, yt-sponsor-detect, heron-deterrent, agent-box, feuer-io,
+swift-raytracer and big-pond. Each project's heading, anchor and analytics event use one lowercase
 slug; where the product name differs, the paragraph names it. Keep Vorsorge off
 the page for now. The keep-mcp popularity claim refers to GitHub stars; recheck it
 when updating copy.
