@@ -4,7 +4,7 @@ Reviewed 6 September 2026. This records evidence for the portfolio copy and the 
 
 ## Project selection
 
-The project order is keep-mcp, human-api, llm-autobattler, kryptisch, split-keyboards, yt-sponsor-detect, heron-deterrent, agent-box, feuer-io, swift-raytracer and big-pond. Each entry has one short paragraph. On 6 November 2026, Jannik chose lowercase slugs for every heading: repository or component names for AI-era work and descriptive slugs for older projects. Paragraphs name Human API, Two Generals, feuer.io, Swift and Big Pond where the slug differs. On 2 December 2026, Jannik chose to describe Kryptisch as Minute Cryptic in German, linking Minute Cryptic. Vorsorge is deferred. Wilo, Twitch Rerun Filter, the Tarkov calculator, the website itself and the tire testing contract entry were removed from the list.
+The project order is keep-mcp, human-api, llm-autobattler, kryptisch, split-keyboards, yt-sponsor-detect, big-pond, heron-deterrent, agent-box, feuer-io and swift-raytracer. Each entry has one short paragraph. On 6 November 2026, Jannik chose lowercase slugs for every heading: repository or component names for AI-era work and descriptive slugs for older projects. Paragraphs name Human API, Two Generals, feuer.io, Swift and Big Pond where the slug differs. On 2 December 2026, Jannik chose to describe Kryptisch as Minute Cryptic in German, linking Minute Cryptic. Vorsorge is deferred. Wilo, Twitch Rerun Filter, the Tarkov calculator, the website itself and the tire testing contract entry were removed from the list.
 
 The introduction combines the name, about text, AI sentence and contact links. Keep the wording concise and factual. Jannik supplied the Scylla build photos and confirmed that he assembled it and learned Colemak-DH. Do not imply that he designed the upstream hardware or firmware.
 
@@ -38,7 +38,7 @@ The README describes the hosting move from a VPS to Vercel and Render. This is a
 - [Sponsor detector](https://github.com/feuerdev/yt-sponsor-detect): README and classifier implementation reviewed. Local MobileBERT classification through Transformers.js, with remote model loading disabled. The README records unfinished segment boundaries and caption handling. Describe it as a prototype. Jannik made the repository public on 6 September 2026. GitHub's API reported public visibility and an anonymous HTTP request returned 200.
 - [Scylla keymap](https://github.com/feuerdev/qmk_userspace/blob/main/keyboards/bastardkb/scylla/keymaps/feuerdev/keymap.c) and [Totem configuration](https://github.com/feuerdev/zmk-config-totem): personal configuration on top of upstream QMK and ZMK.
 - [Raytracer](https://github.com/feuerdev/Raytracer) and [renderer code](https://github.com/feuerdev/feuerlib/tree/main/feuerlib/Raytracer): Swift pixel-buffer rendering, sphere intersections, shadows and recursive reflections, plus an iOS scene editor.
-- [Big Pond](https://github.com/feuerdev/fish): existing source and portfolio material. Its former German App Store URL returned 404 during review, so the page links to source.
+- [Big Pond](https://bigpond.feuer.dev): the [bigpond](https://github.com/feuerdev/bigpond) README, reviewed on 6 December 2026. The website shows which sea animals live at 30 holiday coasts and which ones to watch out for, from iNaturalist, OBIS and WoRMS data. It replaced the iOS app in the archived [fish](https://github.com/feuerdev/fish) repository, which Jannik started in 2020.
 
 ## Media
 

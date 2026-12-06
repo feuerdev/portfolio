@@ -24,7 +24,7 @@ Preconditions:
 - **Order.** Run
   `playwright-cli eval "[...document.querySelectorAll('article.project')].map(a => a.id).join(',')"`.
   The order is keep-mcp, human-api, llm-autobattler, kryptisch, split-keyboards, yt-sponsor-detect,
-  heron-deterrent, agent-box, feuer-io, swift-raytracer, big-pond.
+  big-pond, heron-deterrent, agent-box, feuer-io, swift-raytracer.
 - **Anchor.** Run `playwright-cli open http://127.0.0.1:5011/#human-api`. The human-api project is at
   the top of the viewport.
 - **Proof.** Screenshot the page at desktop and at `resize 390 844`.
