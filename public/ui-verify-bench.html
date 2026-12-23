@@ -50,7 +50,7 @@
 
     <p>If you want one default, take Opus 5.6 low. It's the fastest setup above 90% recall. Eight setups reach 94%, which is the most any setup got, and all of them are slower. If $0.98 a run is too much, Sonnet 5.6 low with Playwright MCP finds just as much for $0.38 and takes about a minute longer.</p>
 
-    <p>I'd be careful with Sonnet 5.5. I repeated the medium setup with Chrome DevTools MCP on 22 December and it found 53%, down from 94% earlier in the month. I don't know why. Claude Code got an update in between and it also has server-side flags that can change. The 5.6 models ran together with that repeat and did fine, so I'd use Sonnet 5.6 for now.</p>
+    <p>I'd be careful with Sonnet 5.5. I repeated the medium setup with Chrome DevTools MCP on 22 December and it found 53%, down from 94% earlier in the month. The likely cause is a server-side flag in Claude Code. Another 24 runs with Sonnet 5.5 found 47%, probably with the same flag on, and 93% when I repeated them with it off. The 5.6 models had it on too and did fine, so I'd use Sonnet 5.6 for now.</p>
 
     <p>If you want something cheap enough for every commit, Haiku 5.5 medium finds 78% in 2.2 minutes for under five cents.</p>
 
