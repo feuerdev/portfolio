@@ -24,4 +24,5 @@ matching feature file as the recipe.
 ## Features
 
 - [Homepage](./homepage.md) covers the document, its links and the project order.
+- [Post](./post.md) covers the UI verification benchmark post and its charts.
 - [Policy pages](./policy-pages.md) covers the imprint, the privacy policy and the app policy pages.
