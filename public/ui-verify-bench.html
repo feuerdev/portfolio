@@ -7,10 +7,10 @@
   <meta name="description" content="Which model, effort level and browser tool verify frontend pull requests best, measured with planted bugs.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Automated UI Verification with Coding Agents: A 608-Run Benchmark | Jannik Feuerhahn</title>
+  <title>Automated UI Verification with Coding Agents: A 656-Run Benchmark | Jannik Feuerhahn</title>
   <link rel="canonical" href="https://feuer.dev/ui-verify-bench.html">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Automated UI Verification with Coding Agents: A 608-Run Benchmark">
+  <meta property="og:title" content="Automated UI Verification with Coding Agents: A 656-Run Benchmark">
   <meta property="og:description" content="Which model, effort level and browser tool verify frontend pull requests best, measured with planted bugs.">
   <meta property="og:url" content="https://feuer.dev/ui-verify-bench.html">
   <meta property="og:image" content="https://feuer.dev/assets/og-image.png">
@@ -21,14 +21,14 @@
 </head>
 <body>
   <main>
-    <h1>Automated UI Verification with Coding Agents: A 608-Run Benchmark</h1>
+    <h1>Automated UI Verification with Coding Agents: A 656-Run Benchmark</h1>
     <p><a href="./">Jannik Feuerhahn</a>, <time datetime="2026-12-23">23 December 2026</time></p>
 
     <p>In her talk <a href="https://www.youtube.com/watch?v=O_zcc6Xl12g">All Code Is Slop (Except Mine)</a>, Lauren Tan (poteto) makes the case for spending tokens on runtime and UI verification so you can actually trust coding agents with PRs. I wanted to put that to the test on my own frontend workflow: if I hand a pull request to Claude Code or Codex with a browser tool, which model should I pick, does more reasoning effort catch more bugs, and does it matter whether I use Chrome DevTools MCP, Playwright MCP, Playwright CLI, or a Firefox tool?</p>
 
-    <p>So I ran 608 headless verification runs with 10 models from Anthropic and OpenAI, in 52 setups, against real PRs from a web app I work on.</p>
+    <p>So I ran 656 headless verification runs with 10 models from Anthropic and OpenAI, in 56 setups, against real PRs from a web app I work on.</p>
 
-    <p>TLDR: Skip high effort, don't overthink the browser MCP (Chrome DevTools is slightly faster, Playwright MCP is $0.12 cheaper per run, recall is the same), and run Opus 5.6 low for thorough PR checks or Haiku 5.5 medium when you want &lt;$0.05 runs.</p>
+    <p>TLDR: Skip high effort, don't overthink the browser MCP (Chrome DevTools is slightly faster, Playwright MCP is $0.15 cheaper per run, recall is the same), and run Opus 5.6 low for thorough PR checks or Haiku 5.5 medium when you want &lt;$0.05 runs.</p>
 
     <h2>Pick your setup: accuracy, speed or cost</h2>
 
@@ -40,7 +40,7 @@
       <thead><tr><th scope="col">What you care about</th><th scope="col">Setup</th><th class="number" scope="col">Recall</th><th class="number" scope="col">Median time</th><th class="number" scope="col">Cost / run</th></tr></thead>
       <tbody>
         <tr><td>Accuracy and speed (best overall)</td><td>Opus 5.6 low</td><td class="number">93%</td><td class="number">2.3 min</td><td class="number">$0.98</td></tr>
-        <tr><td>Above 90% for less money</td><td>Sonnet 5.6 low</td><td class="number">91%</td><td class="number">2.8 min</td><td class="number">$0.54</td></tr>
+        <tr><td>Above 90% for less money</td><td>Sonnet 5.6 low, Playwright MCP</td><td class="number">93%</td><td class="number">3.4 min</td><td class="number">$0.38</td></tr>
         <tr><td>Top recall for the least money</td><td>Sonnet 5.5 medium, Playwright MCP (see below)</td><td class="number">94%</td><td class="number">3.7 min</td><td class="number">$0.47</td></tr>
         <tr><td>Good enough for cents</td><td>Haiku 5.5 medium</td><td class="number">78%</td><td class="number">2.2 min</td><td class="number">$0.047</td></tr>
         <tr><td>Cheapest above 60%</td><td>Haiku 5.5 low, Playwright MCP</td><td class="number">63%</td><td class="number">1.6 min</td><td class="number">$0.026</td></tr>
@@ -48,7 +48,7 @@
       </tbody>
     </table></div>
 
-    <p>If you want one default, take Opus 5.6 low. It's the fastest setup above 90% recall. Eight setups reach 94%, which is the most any setup got, and all of them are slower. If $0.98 a run is too much, Sonnet 5.6 low finds 91% for $0.54.</p>
+    <p>If you want one default, take Opus 5.6 low. It's the fastest setup above 90% recall. Eight setups reach 94%, which is the most any setup got, and all of them are slower. If $0.98 a run is too much, Sonnet 5.6 low with Playwright MCP finds just as much for $0.38 and takes about a minute longer.</p>
 
     <p>I'd be careful with Sonnet 5.5. I repeated the medium setup with Chrome DevTools MCP on 22 December and it found 53%, down from 94% earlier in the month. I don't know why. Claude Code got an update in between and it also has server-side flags that can change. The 5.6 models ran together with that repeat and did fine, so I'd use Sonnet 5.6 for now.</p>
 
@@ -75,21 +75,21 @@
     <div class="wide"><table>
       <thead><tr><th scope="col">Comparison</th><th class="number" scope="col">Setups</th><th class="number" scope="col">Pairs</th><th class="number" scope="col">Recall</th><th class="number" scope="col">Time</th><th class="number" scope="col">Cost / run</th></tr></thead>
       <tbody>
-        <tr><td>Playwright MCP vs. Chrome DevTools MCP</td><td class="number">5</td><td class="number">60</td><td class="number">-2.6 pts</td><td class="number">+0.3 min</td><td class="number">-$0.12</td></tr>
+        <tr><td>Playwright MCP vs. Chrome DevTools MCP</td><td class="number">9</td><td class="number">108</td><td class="number">-1.7 pts</td><td class="number">+0.3 min</td><td class="number">-$0.15</td></tr>
         <tr><td>Playwright CLI vs. Playwright MCP</td><td class="number">5</td><td class="number">60</td><td class="number">-1.3 pts</td><td class="number">+0.9 min</td><td class="number">-$0.01</td></tr>
         <tr><td>Firefox DevTools MCP vs. Chrome DevTools MCP</td><td class="number">2</td><td class="number">16</td><td class="number">-7.6 pts</td><td class="number">+0.2 min</td><td class="number">$0.00</td></tr>
         <tr><td>Playwright MCP in Firefox vs. in Chrome</td><td class="number">2</td><td class="number">16</td><td class="number">-2.1 pts</td><td class="number">+0.2 min</td><td class="number">-$0.02</td></tr>
       </tbody>
     </table></div>
 
-    <p>All rows cover Claude 5.5 models. The Firefox rows cover Sonnet 5.5 medium and Haiku 5.5 medium.</p>
+    <p>The first row covers Claude 5.5 and 5.6 models, the others only 5.5. The Firefox rows cover Sonnet 5.5 medium and Haiku 5.5 medium.</p>
 
-    <div class="wide"><img src="assets/ui-verify-bench/devtools-vs-playwright.svg" width="760" height="284" alt="Recall, median minutes and cost per run for five Claude 5.5 setups, each with Chrome DevTools MCP and with Playwright MCP."></div>
+    <div class="wide"><img src="assets/ui-verify-bench/devtools-vs-playwright.svg" width="760" height="404" alt="Recall, median minutes and cost per run for nine Claude setups, each with Chrome DevTools MCP and with Playwright MCP."></div>
 
     <p>None of the recall differences are statistically significant in a paired permutation test. Some of the speed and cost differences are:</p>
 
     <ul>
-      <li>Chrome DevTools MCP is 0.3 minutes faster than Playwright MCP (p = 0.04), and Playwright MCP is $0.12 cheaper per run (p &lt; 0.001). So DevTools if you want speed, Playwright MCP if you want to save tokens.</li>
+      <li>Chrome DevTools MCP is 0.3 minutes faster than Playwright MCP (p = 0.01), and Playwright MCP is $0.15 cheaper per run (p &lt; 0.001). So DevTools if you want speed, Playwright MCP if you want to save tokens. The gap is biggest for Opus 5.6 low, which takes 3.9 minutes with Playwright MCP. One of those runs got stuck in its own browser script and hit the 10-minute cap.</li>
       <li>I'd skip Playwright CLI for this. It takes almost a minute longer per run than Playwright MCP (p &lt; 0.001) and saves about a cent.</li>
       <li>Claude in Chrome isn't reliable when nobody is watching. Its resize tool reports success while the page keeps the viewport it had when the session attached. Trying to resize to 390 px also left the shared window stuck at Chrome's 500 px minimum for the next run. I excluded all 22 of its runs.</li>
     </ul>
@@ -127,7 +127,7 @@
 
     <div class="wide"><img src="assets/ui-verify-bench/recall-by-cost.svg" width="760" height="480" alt="Recall against cost per run for all setups with 12 runs. The best recall for the money goes from Luna 6 through Haiku 5.5 to Sonnet 5.5 and stops rising at $0.47."></div>
 
-    <p>Below $0.20 a run, Haiku 5.5 is the best you can get. Only Luna is cheaper ($0.019 at medium) and it finds 39%. Sonnet 5.5 with Playwright MCP takes over after that and reaches 94% for $0.47. Setups that cost $1.00 to $1.76 a run didn't find more.</p>
+    <p>Below $0.20 a run, Haiku 5.5 is the best you can get. Only Luna is cheaper ($0.019 at medium) and it finds 39%. Sonnet 5.5 with Playwright MCP takes over after that and reaches 94% for $0.47. Sonnet 5.6 low with Playwright MCP is close, with 93% for $0.38. Setups that cost $1.00 to $1.76 a run didn't find more.</p>
 
     <p>Claude is clearly faster. OpenAI models reach the same recall but take about twice as long: Astra 6.2 high finds 94% in 5.0 minutes ($1.49), Sol high 90% in 6.0 minutes ($0.55) and Sol medium 89% in 4.7 minutes ($0.44). Claude gets there in 2.3 to 2.5 minutes. Terra medium (65%, 2.1 minutes, $0.15) is the only OpenAI setup that no other setup beats on both time and recall.</p>
 
@@ -138,9 +138,9 @@
     <p>The best setups stop at 94% because of one bug, a seal that is missing from a dialog. Only Opus 5.5 ever noticed it. Across all runs with planted bugs:</p>
 
     <ul>
-      <li>Console and state bugs are nearly solved. Each one was found in 82% to 98% of the runs.</li>
-      <li>Responsive bugs depend on the model. One was found in 97% of the runs, the other two in about half (52% and 53%). The 5.6 models found almost all of them.</li>
-      <li>Small layout bugs are the hard ones. A wrong icon was found in 82% of the runs, a Send button above its text field in 33% and the missing seal in 3%.</li>
+      <li>Console and state bugs are nearly solved. Each one was found in 83% to 98% of the runs.</li>
+      <li>Responsive bugs depend on the model. One was found in 97% of the runs, the other two in a bit more than half (55% and 57%). The 5.6 models found almost all of them.</li>
+      <li>Small layout bugs are the hard ones. A wrong icon was found in 84% of the runs, a Send button above its text field in 35% and the missing seal in 3%.</li>
     </ul>
 
     <p>So I'd let an agent check the PR's claims, click through the states and catch console errors, and look at the visual polish myself. With a cheaper model I'd also check the phone layouts.</p>
@@ -150,7 +150,7 @@
     <ol>
       <li>Give the agent read access to the repo and the PR description, and run it headless against a local dev server with an open prompt. You don't need a test checklist.</li>
       <li>Use Chrome DevTools MCP for speed or Playwright MCP to save tokens. Skip Playwright CLI and unattended Claude in Chrome.</li>
-      <li>Run Opus 5.6 low for thorough PR checks, Sonnet 5.6 low to spend about half, and Haiku 5.5 medium for cheap, frequent runs.</li>
+      <li>Run Opus 5.6 low for thorough PR checks, Sonnet 5.6 low with Playwright MCP to spend less than half, and Haiku 5.5 medium for cheap, frequent runs.</li>
     </ol>
   </main>
   <hr>
