@@ -5,9 +5,9 @@ import { test } from 'node:test';
 
 const publicDirectory = new URL('../public/', import.meta.url);
 
-test('homepage links and assets work at both a custom domain and a Pages project URL', async () => {
-  const html = await readFile(new URL('index.html', publicDirectory), 'utf8');
-  const references = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map(match => match[1]);
+test('homepage and post links and assets work at both a custom domain and a Pages project URL', async () => {
+  const pages = await Promise.all(['index.html', 'ui-verify-bench.html'].map(name => readFile(new URL(name, publicDirectory), 'utf8')));
+  const references = pages.flatMap(html => [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map(match => match[1]));
 
   for (const pathname of ['/', '/portfolio/']) {
     const base = new URL(pathname, 'https://example.test');
@@ -63,7 +63,7 @@ test('the homepage loads no third-party scripts except analytics, and no media',
 test('homepage analytics identifies every project link and the four introduction links', async () => {
   const html = await readFile(new URL('index.html', publicDirectory), 'utf8');
   const projects = [...html.matchAll(/<article class="project" id="([^"]+)"[\s\S]*?<\/article>/g)];
-  assert.equal(projects.length, 11);
+  assert.equal(projects.length, 12);
   for (const [article, id] of projects) {
     for (const [anchor] of article.matchAll(/<a\s[^>]+>/g)) {
       assert.match(anchor, new RegExp(`data-goatcounter-click="project-${id}"`));

@@ -1,0 +1,6 @@
+main { max-width: 48rem; }
+.wide { overflow-x: auto; margin-block: 1em; }
+.wide img { display: block; width: 100%; min-width: 40rem; height: auto; }
+table { border-collapse: collapse; }
+th, td { padding: 0.3em 1em 0.3em 0; border-bottom: 1px solid #c2c2c2; text-align: left; vertical-align: top; }
+.number { text-align: right; white-space: nowrap; }
