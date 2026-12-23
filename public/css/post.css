@@ -1,6 +1,10 @@
 main { max-width: 48rem; }
 .wide { overflow-x: auto; margin-block: 1em; }
-.wide img { display: block; width: 100%; min-width: 40rem; height: auto; }
+.wide img, .wide svg { display: block; width: 100%; min-width: 40rem; height: auto; }
+.wide [data-tip] { cursor: pointer; transition: opacity 0.1s; }
+.wide .faded { opacity: 0.15; }
+.wide .active { stroke: #191919; stroke-width: 2; }
+.chart-tip { position: absolute; max-width: 20rem; padding: 0.4em 0.6em; border: 1px solid #191919; background: #fff; font-size: 0.9em; pointer-events: none; }
 table { border-collapse: collapse; }
 th, td { padding: 0.3em 1em 0.3em 0; border-bottom: 1px solid #c2c2c2; text-align: left; vertical-align: top; }
 .number { text-align: right; white-space: nowrap; }

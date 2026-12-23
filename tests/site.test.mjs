@@ -22,6 +22,17 @@ test('homepage and post links and assets work at both a custom domain and a Page
   }
 });
 
+test('post charts are images without JavaScript and carry details for the local chart script', async () => {
+  const html = await readFile(new URL('ui-verify-bench.html', publicDirectory), 'utf8');
+  assert.match(html, /script-src 'self'; connect-src 'self';/);
+  const charts = [...html.matchAll(/<img src="([^"]+\.svg)"[^>]* alt="[^"]+"/g)].map(match => match[1]);
+  assert.ok(charts.length > 0);
+  for (const chart of charts) {
+    const svg = await readFile(new URL(chart, publicDirectory), 'utf8');
+    assert.match(svg, /data-tip="[^"|]+\|[^"|]+"/, `${chart} needs details on its marks`);
+  }
+});
+
 test('all existing policy and terms URLs have published HTML files', async () => {
   for (const name of ['privacy-policy.html', 'bigpond-privacy.html', 'bigpond-tos.html', 'impfalarm-privacy.html', 'impfalarm-tos.html']) {
     const html = await readFile(new URL(name, publicDirectory), 'utf8');
