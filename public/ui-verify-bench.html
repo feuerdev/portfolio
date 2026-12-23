@@ -24,11 +24,11 @@
     <h1>Automated UI Verification with Coding Agents: A 608-Run Benchmark</h1>
     <p><a href="./">Jannik Feuerhahn</a>, <time datetime="2026-12-23">23 December 2026</time></p>
 
-    <p>I wanted to know if I can hand a frontend pull request to Claude Code or Codex, give it a browser and let it check the UI for me. If that works, which model do I pick, does more reasoning effort catch more bugs, and does it matter if I use Chrome DevTools MCP, Playwright MCP, Playwright CLI or a Firefox tool?</p>
+    <p>In her talk <a href="https://www.youtube.com/watch?v=O_zcc6Xl12g">All Code Is Slop (Except Mine)</a>, Lauren Tan (poteto) makes the case for spending tokens on runtime and UI verification so you can actually trust coding agents with PRs. I wanted to put that to the test on my own frontend workflow: if I hand a pull request to Claude Code or Codex with a browser tool, which model should I pick, does more reasoning effort catch more bugs, and does it matter whether I use Chrome DevTools MCP, Playwright MCP, Playwright CLI, or a Firefox tool?</p>
 
     <p>So I ran 608 headless verification runs with 10 models from Anthropic and OpenAI, in 52 setups, against real PRs from a web app I work on.</p>
 
-    <p>TLDR: <strong>the browser tool barely changes how many bugs an agent finds, high effort rarely pays off, and the right setup depends on whether you care about accuracy, speed or cost.</strong></p>
+    <p>TLDR: Skip high effort, don't overthink the browser MCP (Chrome DevTools is slightly faster, Playwright MCP is $0.12 cheaper per run, recall is the same), and run Opus 5.6 low for thorough PR checks or Haiku 5.5 medium when you want &lt;$0.05 runs.</p>
 
     <h2>Pick your setup: accuracy, speed or cost</h2>
 
