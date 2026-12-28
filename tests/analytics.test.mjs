@@ -27,7 +27,7 @@ function page({ url = 'https://feuer.dev/?private=secret&utm_source=secret#secre
   function load() {
     let config;
     const capture = (event, properties) => {
-      const result = config.before_send({ event, properties: { ...properties, $current_url: url, $pathname: '/', $referrer: referrer } });
+      const result = config.before_send({ event, properties: { ...properties, $current_url: url, $pathname: '/', $referrer: referrer, $referring_domain: 'private', ph_keyword: 'secret' } });
       if (result) events.push(result);
     };
     context.posthog = {
@@ -74,11 +74,13 @@ test('visits strip queries, fragments and referring paths before transmission', 
   assert.equal(current.events.length, 1);
   assert.equal(current.events[0].properties.$current_url, 'https://feuer.dev/');
   assert.equal(current.events[0].properties.$referrer, 'https://example.org');
+  assert.equal(current.events[0].properties.$referring_domain, 'example.org');
   assert.doesNotMatch(JSON.stringify(current.events[0]), /secret|private|utm_/);
   for (const referrer of ['$direct', 'not a URL', 'file:///private', 'https://example.org:8443/private']) {
     const other = page({ referrer });
     other.load();
     assert.equal(other.events[0].properties.$referrer, referrer.startsWith('https:') ? 'https://example.org:8443' : '$direct');
+    assert.equal(other.events[0].properties.$referring_domain, referrer.startsWith('https:') ? 'example.org:8443' : '$direct');
   }
 });
 

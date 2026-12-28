@@ -27,7 +27,10 @@ function sanitize(result: CaptureResult): CaptureResult | null {
   if (!trackingAllowed()) return null;
   result.properties.$current_url = 'https://feuer.dev/';
   result.properties.$pathname = '/';
-  result.properties.$referrer = referringOrigin(result.properties.$referrer);
+  const referrer = referringOrigin(result.properties.$referrer);
+  result.properties.$referrer = referrer;
+  result.properties.$referring_domain = referrer === '$direct' ? referrer : new URL(referrer).host;
+  delete result.properties.ph_keyword;
   return result;
 }
 
