@@ -7,41 +7,37 @@ const source = (await readFile(new URL('../public/js/analytics.js', import.meta.
   .replace(/^export /gm, '');
 const html = await readFile(new URL('../public/index.html', import.meta.url), 'utf8');
 
-function page({ url = 'https://feuer.dev/?private=secret&utm_source=secret#secret', navigator = {}, windowDNT, visibility = 'visible', referrer = 'https://example.org/private?secret=1#secret' } = {}) {
+function page({ url = 'https://feuer.dev/?private=secret&utm_source=secret#secret', navigator = {}, windowDNT, referrer = 'https://example.org/private?secret=1#secret' } = {}) {
   const scripts = [];
-  const hits = [];
-  const links = [...html.matchAll(/<a[^>]+data-goatcounter-click="([^"]+)"[^>]+data-goatcounter-title="([^"]+)"/g)].map(([, path, title]) => {
+  const events = [];
+  const links = [...html.matchAll(/<a[^>]+data-analytics-link="([^"]+)"/g)].map(([, name]) => {
     const link = new EventTarget();
-    link.dataset = { goatcounterClick: path, goatcounterTitle: title };
+    link.dataset = { analyticsLink: name };
     return link;
   });
-  const document = Object.assign(new EventTarget(), {
-    title: 'Jannik Feuerhahn | Senior software engineer', referrer, visibilityState: visibility,
+  const document = {
     head: { append: script => scripts.push(script) },
-    createElement: () => ({ dataset: {} }),
+    createElement: () => ({}),
     querySelectorAll: () => links,
-  });
+  };
   const context = vm.createContext({ document, navigator, location: new URL(url), URL });
   context.window = context;
   context.doNotTrack = windowDNT;
   vm.runInContext(source, context);
   function load() {
-    assert.equal(scripts.length, 1, 'The tracker must be loaded asynchronously on production');
-    const counter = context.goatcounter;
-    assert.equal(counter.no_onload, true, 'Sanitization must precede the first hit');
-    Object.assign(counter, {
-      get_data: (vars = {}) => ({
-        p: vars.path ?? context.location.pathname + context.location.search,
-        t: vars.title ?? document.title,
-        r: vars.referrer ?? document.referrer,
-        e: !!vars.event, s: 1440, b: 0, q: context.location.search,
-        ...(vars.no_session ? { ns: vars.no_session } : {}),
-      }),
-      count: vars => hits.push(counter.get_data(vars)),
-    });
+    let config;
+    const capture = (event, properties) => {
+      const result = config.before_send({ event, properties: { ...properties, $current_url: url, $pathname: '/', $referrer: referrer } });
+      if (result) events.push(result);
+    };
+    context.posthog = {
+      init: (_key, options) => { config = options; capture('$pageview', {}); },
+      capture,
+    };
     scripts[0].onload();
+    return config;
   }
-  return { context, document, scripts, hits, links, load };
+  return { context, scripts, events, links, load };
 }
 
 test('DNT and GPC prevent even the tracker download', () => {
@@ -50,9 +46,6 @@ test('DNT and GPC prevent even the tracker download', () => {
   }
   assert.equal(page({ windowDNT: '1' }).scripts.length, 0);
   assert.equal(page({ navigator: { doNotTrack: '0' }, windowDNT: '1' }).scripts.length, 0);
-  const optedOut = page({ windowDNT: '1' });
-  optedOut.context.countEvent('contact-email', 'Email');
-  assert.equal(optedOut.hits.length, 0);
 });
 
 test('only the production homepage loads the hosted tracker', () => {
@@ -60,75 +53,56 @@ test('only the production homepage loads the hosted tracker', () => {
     assert.equal(page({ url }).scripts.length, 0, url);
   }
   for (const url of ['https://feuer.dev/', 'https://feuer.dev/index.html']) {
-    const current = page({ url });
-    assert.equal(current.scripts.length, 1);
-    assert.equal(current.scripts[0].src, 'https://gc.zgo.at/count.js');
-    assert.equal(current.scripts[0].dataset.goatcounter, 'https://feuerdev.goatcounter.com/count');
-    assert.equal(current.scripts[0].async, true);
-    assert.equal(current.scripts[0].referrerPolicy, 'no-referrer');
+    const { scripts } = page({ url });
+    assert.equal(scripts.length, 1);
+    assert.equal(scripts[0].src, 'https://eu-assets.i.posthog.com/static/array.js');
+    assert.equal(scripts[0].async, true);
+    assert.equal(scripts[0].referrerPolicy, 'no-referrer');
   }
+});
+
+test('the tracker stores nothing in the browser and captures no clicks or campaigns by itself', () => {
+  const config = page().load();
+  assert.equal(config.cookieless_mode, 'always');
+  assert.equal(config.autocapture, false);
+  assert.equal(config.save_campaign_params, false);
 });
 
 test('visits strip queries, fragments and referring paths before transmission', () => {
   const current = page();
   current.load();
-  assert.equal(current.hits.length, 1);
-  const hit = current.hits[0];
-  assert.equal(hit.p, '/');
-  assert.equal(hit.q, '');
-  assert.equal(hit.r, 'https://example.org');
-  assert.equal(hit.e, false);
-  assert.equal(hit.s, 1440);
-  assert.equal(hit.ns, undefined);
-  assert.doesNotMatch(JSON.stringify(hit), /secret|private|utm_/);
-  for (const referrer of ['', 'not a URL', 'file:///private', 'https://example.org:8443/private']) {
+  assert.equal(current.events.length, 1);
+  assert.equal(current.events[0].properties.$current_url, 'https://feuer.dev/');
+  assert.equal(current.events[0].properties.$referrer, 'https://example.org');
+  assert.doesNotMatch(JSON.stringify(current.events[0]), /secret|private|utm_/);
+  for (const referrer of ['$direct', 'not a URL', 'file:///private', 'https://example.org:8443/private']) {
     const other = page({ referrer });
     other.load();
-    assert.equal(other.hits[0].r, referrer.startsWith('https:') ? 'https://example.org:8443' : '');
+    assert.equal(other.events[0].properties.$referrer, referrer.startsWith('https:') ? 'https://example.org:8443' : '$direct');
   }
 });
 
-test('a hidden load counts once when visible, even after later tab switches', () => {
-  const current = page({ visibility: 'hidden' });
-  current.load();
-  assert.equal(current.hits.length, 0);
-  current.document.visibilityState = 'visible';
-  current.document.dispatchEvent(new Event('visibilitychange'));
-  current.document.visibilityState = 'hidden';
-  current.document.dispatchEvent(new Event('visibilitychange'));
-  current.document.visibilityState = 'visible';
-  current.document.dispatchEvent(new Event('visibilitychange'));
-  assert.equal(current.hits.length, 1);
-});
-
-test('every project/contact activation uses its stable event and leaves navigation alone', () => {
+test('every project/contact activation sends its stable name and leaves navigation alone', () => {
   const current = page();
   current.load();
   for (const link of current.links) {
-    const click = new Event('click', { cancelable: true });
-    assert.equal(link.dispatchEvent(click), true);
-    const hit = current.hits.at(-1);
-    assert.equal(hit.p, link.dataset.goatcounterClick);
-    assert.equal(hit.t, link.dataset.goatcounterTitle);
-    assert.equal(hit.e, true);
-    assert.equal(hit.r, '');
-    assert.equal(hit.q, '');
-    assert.equal(hit.ns, undefined);
+    assert.equal(link.dispatchEvent(new Event('click', { cancelable: true })), true);
+    const { event, properties } = current.events.at(-1);
+    assert.equal(event, 'link_click');
+    assert.equal(properties.link, link.dataset.analyticsLink);
   }
-  const count = current.hits.length;
+  const count = current.events.length;
+  assert.equal(count, current.links.length + 1);
   current.links[0].dispatchEvent(Object.assign(new Event('auxclick'), { button: 2 }));
-  assert.equal(current.hits.length, count, 'Right-click is not link activation');
+  assert.equal(current.events.length, count, 'Right-click is not link activation');
   current.links[0].dispatchEvent(Object.assign(new Event('auxclick'), { button: 1 }));
-  assert.equal(current.hits.length, count + 1, 'Middle-click activates a native link');
+  assert.equal(current.events.length, count + 1, 'Middle-click activates a native link');
 });
 
-test('early clicks and tracker errors never throw or queue events', () => {
+test('tracker errors never block navigation', () => {
   const current = page();
-  assert.doesNotThrow(() => current.context.countEvent('contact-email', 'Email'));
   current.load();
-  assert.equal(current.hits.length, 1, 'The early event must not be replayed');
-  current.context.goatcounter.count = () => { throw new Error('blocked'); };
-  assert.doesNotThrow(() => current.context.countEvent('contact-email', 'Email'));
+  current.context.posthog.capture = () => { throw new Error('blocked'); };
   assert.equal(current.links[0].dispatchEvent(new Event('click', { cancelable: true })), true);
 });
 
@@ -136,10 +110,10 @@ test('privacy preferences are rechecked if they change during or after loading',
   const during = page();
   during.context.navigator.globalPrivacyControl = true;
   during.load();
-  assert.equal(during.hits.length, 0);
+  assert.equal(during.events.length, 0);
   const after = page();
   after.load();
   after.context.navigator.doNotTrack = '1';
   after.links[0].dispatchEvent(new Event('click'));
-  assert.equal(after.hits.length, 1);
+  assert.equal(after.events.length, 1);
 });

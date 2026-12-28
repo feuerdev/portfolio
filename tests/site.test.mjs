@@ -77,26 +77,25 @@ test('homepage analytics identifies every project link and the four introduction
   assert.equal(projects.length, 12);
   for (const [article, id] of projects) {
     for (const [anchor] of article.matchAll(/<a\s[^>]+>/g)) {
-      assert.match(anchor, new RegExp(`data-goatcounter-click="project-${id}"`));
-      assert.match(anchor, /data-goatcounter-title="[^"]+"/);
+      assert.match(anchor, new RegExp(`data-analytics-link="project-${id}"`));
     }
   }
   const contact = html.match(/<p id="contact"[\s\S]*?<\/p>/)[0];
-  assert.deepEqual([...contact.matchAll(/data-goatcounter-click="([^"]+)"/g)].map(match => match[1]), [
+  assert.deepEqual([...contact.matchAll(/data-analytics-link="([^"]+)"/g)].map(match => match[1]), [
     'contact-email', 'contact-github', 'contact-linkedin', 'contact-resume',
   ]);
 });
 
-test('homepage CSP allows only the hosted tracker and this site’s collector', async () => {
+test('homepage CSP allows only the hosted tracker and its collector', async () => {
   const html = await readFile(new URL('index.html', publicDirectory), 'utf8');
   const policy = html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)[1];
   const directives = new Map(policy.split(';').map(value => {
     const [name, ...sources] = value.trim().split(/\s+/);
     return [name, sources];
   }));
-  assert.deepEqual(directives.get('script-src'), ["'self'", 'https://gc.zgo.at/count.js']);
-  assert.deepEqual(directives.get('connect-src'), ['https://feuerdev.goatcounter.com/count']);
-  assert.deepEqual(directives.get('img-src'), ["'self'", 'data:', 'https://feuerdev.goatcounter.com/count']);
+  assert.deepEqual(directives.get('script-src'), ["'self'", 'https://eu-assets.i.posthog.com/static/array.js']);
+  assert.deepEqual(directives.get('connect-src'), ['https://eu.i.posthog.com']);
+  assert.deepEqual(directives.get('img-src'), ["'self'", 'data:']);
   for (const name of ['object-src', 'frame-src', 'base-uri', 'form-action']) {
     assert.deepEqual(directives.get(name), ["'none'"]);
   }

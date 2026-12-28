@@ -69,21 +69,19 @@ Update the footer's "Last updated" date and its `<time datetime>` when content c
 
 ## Analytics
 
-Keep resources local except the asynchronous GoatCounter tracker at
-`https://gc.zgo.at/count.js`, loaded only on the HTTPS homepage at `feuer.dev`
-(including `/index.html`) after checking Do Not Track and Global Privacy Control,
-and checked again before each count. The CSP permits only that tracker and
-`https://feuerdev.goatcounter.com/count`. Keep inline script and style blocked.
+Keep resources local except the asynchronous PostHog script at
+`https://eu-assets.i.posthog.com/static/array.js`, loaded only on the HTTPS homepage at
+`feuer.dev` (including `/index.html`) after checking Do Not Track and Global Privacy
+Control, and checked again before each event. The CSP permits only that script and
+`https://eu.i.posthog.com`. Keep inline script and style blocked.
 
-Disable the automatic pageview and sanitize `get_data` before the first count:
-`/` for the homepage, no separate query field, referrers reduced to HTTP(S)
-origins. Event paths and titles are fixed HTML attributes. Count each project's
-links as one event and the four introduction links separately, under GoatCounter's
-session deduplication. Preserve native click and middle-click behaviour and ignore
-right-clicks. Analytics failures and early clicks must not block navigation. No
-queued events, noscript pixel, collector proxy or persisted visitors. Retain
-aggregate statistics for 24 months. See `docs/analytics.md` for the account
-settings, and keep the privacy notice aligned with them.
+PostHog runs cookieless and stores nothing in the browser. `before_send` reduces the page
+address to the homepage and referrers to HTTP(S) origins, and campaign parameters stay
+off. Count each project's links as one name and the four introduction links separately,
+from fixed `data-analytics-link` attributes. Preserve native click and middle-click
+behaviour and ignore right-clicks. Analytics failures and early clicks must not block
+navigation. No queued events, noscript pixel, collector proxy or persisted visitors. See
+`docs/analytics.md`, and keep the privacy notice aligned with it.
 
 ## Verification and publishing
 
